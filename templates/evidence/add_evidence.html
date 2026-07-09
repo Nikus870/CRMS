@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Add Evidence{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block layout %}
+
+{% include "includes/navbar.html" %}
+
+<div class="dashboard-container">
+
+    {% include "includes/sidebar.html" %}
+
+    <main class="dashboard-content">
+
+        <h1>Add Evidence</h1>
+
+        <form method="POST" class="form-container">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="view-btn">
+                Save Evidence
+            </button>
+
+            <a href="{% url 'evidence_list' %}" class="delete-btn">
+                Cancel
+            </a>
+
+        </form>
+
+    </main>
+
+</div>
+
+{% include "includes/footer.html" %}
+
+{% endblock %}

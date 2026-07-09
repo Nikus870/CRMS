@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Police Officers{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block layout %}
+
+{% include "includes/navbar.html" %}
+
+<div class="dashboard-container">
+
+    {% include "includes/sidebar.html" %}
+
+    <main class="dashboard-content">
+
+        <h1>Police Officers</h1>
+
+        <form method="get" style="margin:20px 0;display:flex;gap:10px;">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search officer..."
+                value="{{ search }}"
+            >
+
+            <button type="submit">Search</button>
+
+            <a href="{% url 'add_officer' %}" class="view-btn">
+                + Add Officer
+            </a>
+
+        </form>
+
+        <table class="fir-table">
+
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Rank</th>
+                    <th>Station</th>
+                    <th>Phone</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+            {% for officer in officers %}
+
+                <tr>
+
+                    <td>{{ officer.full_name }}</td>
+                    <td>{{ officer.rank }}</td>
+                    <td>{{ officer.station }}</td>
+                    <td>{{ officer.phone }}</td>
+
+                    <td>
+
+                        <a href="{% url 'edit_officer' officer.pk %}" class="view-btn">
+                            Edit
+                        </a>
+
+                        <a href="{% url 'delete_officer' officer.pk %}" class="delete-btn">
+                            Delete
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            {% empty %}
+
+                <tr>
+                    <td colspan="5">No officers found.</td>
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        <div style="margin-top:20px;">
+
+            {% if officers.has_previous %}
+                <a href="?page={{ officers.previous_page_number }}&search={{ search }}">
+                    Previous
+                </a>
+            {% endif %}
+
+            <span>
+                Page {{ officers.number }} of {{ officers.paginator.num_pages }}
+            </span>
+
+            {% if officers.has_next %}
+                <a href="?page={{ officers.next_page_number }}&search={{ search }}">
+                    Next
+                </a>
+            {% endif %}
+
+        </div>
+
+    </main>
+
+</div>
+
+{% include "includes/footer.html" %}
+
+{% endblock %}

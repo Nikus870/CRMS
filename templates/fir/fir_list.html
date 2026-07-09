@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}FIR Management{% endblock %}
+
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block layout %}
+
+{% include "includes/navbar.html" %}
+
+<div class="dashboard-container">
+
+    {% include "includes/sidebar.html" %}
+
+    <main class="dashboard-content">
+
+        <h1>FIR Management</h1>
+
+
+        <form method="GET" style="margin:20px 0;">
+
+            <input
+                type="text"
+                name="search"
+                value="{{ search }}"
+                placeholder="Search FIR Number or Complainant">
+
+            <button type="submit" class="view-btn">
+                Search
+            </button>
+
+        </form>
+
+        <div style="margin:20px 0;">
+            <a href="{% url 'add_fir' %}" class="view-btn">
+                + Add New FIR
+            </a>
+        </div>
+
+       <table class="fir-table">
+
+           <thead>
+               <tr>
+                   <th>FIR No</th>
+                   <th>Complainant</th>
+                   <th>Crime Type</th>
+                   <th>Status</th>
+                   <th>Date</th>
+                   <th>Actions</th>
+               </tr>
+           </thead>
+
+           <tbody>
+
+        {% for fir in page_obj %}
+
+        <tr>
+
+            <td>{{ fir.fir_number }}</td>
+            <td>{{ fir.complainant }}</td>
+            <td>{{ fir.crime_type }}</td>
+            <td>{{ fir.status }}</td>
+            <td>{{ fir.created_at|date:"d M Y" }}</td>
+
+            <td>
+
+                <a href="{% url 'edit_fir' fir.pk %}" class="view-btn">
+                    Edit
+                </a>
+
+                <a href="{% url 'delete_fir' fir.pk %}" class="delete-btn">
+                    Delete
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="6">
+                No FIR records found.
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+
+<div style="margin-top:20px;">
+
+    {% if page_obj.has_previous %}
+        <a href="?page=1&search={{ search }}" class="view-btn">First</a>
+
+        <a href="?page={{ page_obj.previous_page_number }}&search={{ search }}" class="view-btn">
+            Previous
+        </a>
+    {% endif %}
+
+    <span style="margin:0 15px;">
+        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+    </span>
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}&search={{ search }}" class="view-btn">
+            Next
+        </a>
+
+        <a href="?page={{ page_obj.paginator.num_pages }}&search={{ search }}" class="view-btn">
+            Last
+        </a>
+    {% endif %}
+
+</div>
+
+    </main>
+
+</div>
+
+{% include "includes/footer.html" %}
+
+{% endblock %}

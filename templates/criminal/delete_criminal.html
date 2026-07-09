@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Delete Criminal{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block layout %}
+
+{% include "includes/navbar.html" %}
+
+<div class="dashboard-container">
+
+    {% include "includes/sidebar.html" %}
+
+    <main class="dashboard-content">
+
+        <h1>Delete Criminal Record</h1>
+
+        <p>
+            Are you sure you want to delete
+            <strong>{{ criminal.full_name }}</strong>?
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <button type="submit" class="delete-btn">
+                Yes, Delete
+            </button>
+
+            <a href="{% url 'criminal_list' %}" class="view-btn">
+                Cancel
+            </a>
+
+        </form>
+
+    </main>
+
+</div>
+
+{% include "includes/footer.html" %}
+
+{% endblock %}

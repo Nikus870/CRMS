@@ -1,0 +1,366 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block layout %}
+
+{% include "includes/navbar.html" %}
+
+<div class="dashboard-container">
+
+    {% include "includes/sidebar.html" %}
+
+    <main class="dashboard-content">
+
+        <h1>Dashboard</h1>
+
+        <p class="dashboard-subtitle">
+            Welcome back, <strong>{{ request.user.username }}</strong>.
+        </p>
+
+        <!-- Statistics -->
+
+        <div class="stats">
+
+            <div class="card">
+                <h3>Total FIRs</h3>
+                <h2>{{ total_firs }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Criminals</h3>
+                <h2>{{ total_criminals }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Police Officers</h3>
+                <h2>{{ total_officers }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Investigations</h3>
+                <h2>{{ total_investigations }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Evidence</h3>
+                <h2>{{ total_evidence }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Pending Cases</h3>
+                <h2>{{ pending_cases }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>In Progress</h3>
+                <h2>{{ active_cases }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Completed</h3>
+                <h2>{{ completed_cases }}</h2>
+            </div>
+
+        </div>
+
+        <br><br>
+
+        <!-- Charts -->
+
+        <div class="chart-grid">
+
+            <div class="chart-card">
+
+                <h3>FIR by Crime Type</h3>
+
+                <canvas id="crimeChart"></canvas>
+
+            </div>
+
+            <div class="chart-card">
+
+                <h3>Investigation Status</h3>
+
+                <canvas id="statusChart"></canvas>
+
+            </div>
+
+            <div class="chart-card">
+
+                <h3>Criminal Status</h3>
+
+                <canvas id="criminalChart"></canvas>
+
+            </div>
+
+        </div>
+
+        <br><br>
+
+        <div class="charts">
+
+    <div class="chart-card">
+        <h3>FIR Status</h3>
+        <canvas id="firChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h3>Investigation Status</h3>
+        <canvas id="investigationChart"></canvas>
+    </div>
+
+</div>
+
+
+<div class="chart-grid">
+
+    <div class="chart-card">
+        <h3>Crime Types</h3>
+        <canvas id="crimeChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h3>FIR Status</h3>
+        <canvas id="firChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h3>Investigation Status</h3>
+        <canvas id="investigationChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h3>Criminal Status</h3>
+        <canvas id="criminalChart"></canvas>
+    </div>
+
+</div>
+
+
+        <!-- Recent FIR -->
+
+        <section class="recent-section">
+
+            <h2>Recent FIR Records</h2>
+
+            <table class="fir-table">
+
+                <thead>
+
+                <tr>
+                    <th>FIR No</th>
+                    <th>Crime</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for fir in recent_firs %}
+
+                <tr>
+
+                    <td>{{ fir.fir_number }}</td>
+
+                    <td>{{ fir.crime_type }}</td>
+
+                    <td>{{ fir.status }}</td>
+
+                    <td>{{ fir.created_at|date:"d M Y" }}</td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="4">
+
+                        No FIR records.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+
+const crimeLabels = JSON.parse('{{ crime_labels|escapejs }}');
+const crimeData = JSON.parse('{{ crime_data|escapejs }}');
+
+new Chart(document.getElementById('crimeChart'), {
+
+    type: 'pie',
+
+    data: {
+
+        labels: crimeLabels,
+
+        datasets: [{
+
+            data: crimeData
+
+        }]
+
+    }
+
+});
+
+const statusLabels = JSON.parse('{{ status_labels|escapejs }}');
+const statusData = JSON.parse('{{ status_data|escapejs }}');
+
+new Chart(document.getElementById('statusChart'), {
+
+    type: 'bar',
+
+    data: {
+
+        labels: statusLabels,
+
+        datasets: [{
+
+            label: "Cases",
+
+            data: statusData
+
+        }]
+
+    }
+
+});
+
+const criminalLabels = JSON.parse('{{ criminal_labels|escapejs }}');
+const criminalData = JSON.parse('{{ criminal_data|escapejs }}');
+
+new Chart(document.getElementById('criminalChart'), {
+
+    type: 'doughnut',
+
+    data: {
+
+        labels: criminalLabels,
+
+        datasets: [{
+
+            data: criminalData
+
+        }]
+
+    }
+
+});
+
+</script>
+
+<script>
+
+const firChart = new Chart(
+document.getElementById("firChart"),{
+
+type:"pie",
+
+data:{
+labels: {{ fir_labels|safe }},
+datasets:[{
+data: {{ fir_data|safe }}
+}]
+}
+
+});
+
+
+const investigationChart = new Chart(
+document.getElementById("investigationChart"),{
+
+type:"bar",
+
+data:{
+labels: {{ investigation_labels|safe }},
+datasets:[{
+label:"Cases",
+data: {{ investigation_data|safe }}
+}]
+}
+
+});
+
+</script>
+
+{% include "includes/footer.html" %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<script>
+
+// Crime Chart
+new Chart(document.getElementById("crimeChart"), {
+    type: "pie",
+    data: {
+        labels: {{ crime_labels|safe }},
+        datasets: [{
+            data: {{ crime_data|safe }}
+        }]
+    }
+});
+
+// FIR Chart
+new Chart(document.getElementById("firChart"), {
+    type: "bar",
+    data: {
+        labels: {{ fir_labels|safe }},
+        datasets: [{
+            label: "FIR Status",
+            data: {{ fir_data|safe }}
+        }]
+    }
+});
+
+// Investigation Chart
+new Chart(document.getElementById("investigationChart"), {
+    type: "line",
+    data: {
+        labels: {{ investigation_labels|safe }},
+        datasets: [{
+            label: "Investigations",
+            data: {{ investigation_data|safe }}
+        }]
+    }
+});
+
+// Criminal Chart
+new Chart(document.getElementById("criminalChart"), {
+    type: "doughnut",
+    data: {
+        labels: {{ criminal_labels|safe }},
+        datasets: [{
+            data: {{ criminal_data|safe }}
+        }]
+    }
+});
+
+</script>
+
+
+{% endblock %}

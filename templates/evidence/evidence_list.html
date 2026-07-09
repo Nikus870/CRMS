@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Evidence Management{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block layout %}
+
+{% include "includes/navbar.html" %}
+
+<div class="dashboard-container">
+
+    {% include "includes/sidebar.html" %}
+
+    <main class="dashboard-content">
+
+        <h1>Evidence Management</h1>
+
+        <div style="margin:20px 0;">
+            <a href="{% url 'add_evidence' %}" class="view-btn">
+                + Add Evidence
+            </a>
+        </div>
+
+        <table class="fir-table">
+
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>FIR No</th>
+                    <th>Officer</th>
+                    <th>Criminal</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+            {% for item in evidence %}
+
+                <tr>
+
+                    <td>{{ item.title }}</td>
+                    <td>{{ item.investigation.fir.fir_number }}</td>
+                    <td>{{ item.investigation.officer.full_name }}</td>
+                    <td>{{ item.investigation.criminal.full_name }}</td>
+                    <td>{{ item.created_at|date:"d M Y" }}</td>
+
+                    <td>
+                        <a href="{% url 'edit_evidence' item.pk %}" class="view-btn">
+                            Edit
+                        </a>
+
+                        <a href="{% url 'delete_evidence' item.pk %}" class="delete-btn">
+                            Delete
+                        </a>
+                    </td>
+
+                </tr>
+
+            {% empty %}
+
+                <tr>
+                    <td colspan="6">No evidence found.</td>
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </main>
+
+</div>
+
+{% include "includes/footer.html" %}
+
+{% endblock %}

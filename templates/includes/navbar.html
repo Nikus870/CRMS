@@ -1,0 +1,20 @@
+<nav class="top-navbar">
+
+    <div class="nav-left">
+        <h2>Crime Record Management System</h2>
+    </div>
+
+    <div class="nav-right">
+
+        <span>Welcome, {{ request.user.username|default:"Guest" }}</span>
+
+        <form action="{% url 'logout' %}" method="post" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">
+                Logout
+            </button>
+        </form>
+
+    </div>
+
+</nav>

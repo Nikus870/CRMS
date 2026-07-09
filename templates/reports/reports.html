@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Reports{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block layout %}
+
+{% include "includes/navbar.html" %}
+
+<div class="dashboard-container">
+
+    {% include "includes/sidebar.html" %}
+
+    <main class="dashboard-content">
+
+        <h1>System Reports</h1>
+
+        <div class="stats">
+
+            <div class="card">
+                <h3>Total FIRs</h3>
+                <h2>{{ total_firs }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Pending FIRs</h3>
+                <h2>{{ pending_firs }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Solved FIRs</h3>
+                <h2>{{ solved_firs }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Criminals</h3>
+                <h2>{{ total_criminals }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Wanted</h3>
+                <h2>{{ wanted_criminals }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Arrested</h3>
+                <h2>{{ arrested_criminals }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Police Officers</h3>
+                <h2>{{ total_officers }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Investigations</h3>
+                <h2>{{ total_investigations }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Evidence</h3>
+                <h2>{{ total_evidence }}</h2>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+{% include "includes/footer.html" %}
+
+{% endblock %}

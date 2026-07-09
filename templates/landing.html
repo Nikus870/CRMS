@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Crime Record Management System{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/landing.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <nav>
+
+        <div class="logo">
+            <img src="{% static 'images/logo.png' %}" alt="CRMS Logo">
+            <span>CRMS</span>
+        </div>
+
+       
+
+    </nav>
+
+    <div class="hero-content">
+
+        <div class="left">
+
+            <h1>Crime Record Management System</h1>
+
+            <p>
+                A secure and intelligent platform for managing crime records,
+                FIRs, criminal profiles, investigations, and police reports.
+            </p>
+
+            <a href="https://cbi.gov.in/"
+               class="btn"
+               target="_blank"
+               rel="noopener noreferrer">
+                Learn More
+            </a>
+
+        </div>
+
+        <div class="login-card">
+
+            <h2>Welcome</h2>
+
+            <p class="welcome-text">
+                Access the Crime Record Management System securely to manage FIRs,
+                criminal records, investigations, and reports.
+            </p>
+
+            <a href="{% url 'login' %}" class="login-btn">
+                Login
+            </a>
+
+            <a href="{% url 'register' %}" class="register-btn">
+                Create New Account
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

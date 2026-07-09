@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Criminal Records{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block layout %}
+
+{% include "includes/navbar.html" %}
+
+<div class="dashboard-container">
+
+{% include "includes/sidebar.html" %}
+
+<main class="dashboard-content">
+
+<h1>Criminal Records</h1>
+
+<form method="get" style="margin:20px 0;display:flex;gap:10px;">
+
+<input
+type="text"
+name="search"
+placeholder="Search criminal..."
+value="{{ search }}"
+>
+
+<select name="status">
+
+<option value="">All Status</option>
+
+<option value="Wanted" {% if status == "Wanted" %}selected{% endif %}>Wanted</option>
+
+<option value="Arrested" {% if status == "Arrested" %}selected{% endif %}>Arrested</option>
+
+<option value="Released" {% if status == "Released" %}selected{% endif %}>Released</option>
+
+</select>
+
+<button type="submit">Search</button>
+
+<a href="{% url 'add_criminal' %}" class="view-btn">+ Add Criminal</a>
+
+</form>
+
+<table class="fir-table">
+
+<thead>
+
+<tr>
+
+<th>Name</th>
+<th>Crime</th>
+<th>Status</th>
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for criminal in criminals %}
+
+<tr>
+
+<td>{{ criminal.full_name }}</td>
+<td>{{ criminal.crime }}</td>
+<td>{{ criminal.status }}</td>
+
+<td>
+
+<a href="{% url 'edit_criminal' criminal.pk %}" class="view-btn">Edit</a>
+
+<a href="{% url 'delete_criminal' criminal.pk %}" class="delete-btn">Delete</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="4">No records found.</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+<div style="margin-top:20px;">
+
+{% if criminals.has_previous %}
+<a href="?page={{ criminals.previous_page_number }}">Previous</a>
+{% endif %}
+
+<span>
+Page {{ criminals.number }} of {{ criminals.paginator.num_pages }}
+</span>
+
+{% if criminals.has_next %}
+<a href="?page={{ criminals.next_page_number }}">Next</a>
+{% endif %}
+
+</div>
+
+</main>
+
+</div>
+
+{% include "includes/footer.html" %}
+
+{% endblock %}

@@ -1,0 +1,27 @@
+run this in terminal under crms 
+python manage.py runserver
+
+then run
+the given link
+
+
+
+
+
+
+Create an Admin User
+
+Run:
+
+python manage.py createsuperuser
+
+Example:
+
+Username: admin
+Email: admin@gmail.com
+Password:
+Password (again):
+
+After it's created, start the server:
+
+python manage.py runserver

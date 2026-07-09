@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Login - CRMS{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+{% endblock %}
+
+{% block content %}
+
+<div class="auth-card">
+
+    <div class="logo">
+        <i class="fas fa-shield-halved"></i>
+    </div>
+
+    <h2>Crime Record Management System</h2>
+
+    <p class="subtitle">
+        Sign in to continue
+    </p>
+
+    {% if error %}
+    <div class="error">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <label>
+            <i class="fas fa-user"></i>
+            Username
+        </label>
+
+        <input
+            type="text"
+            name="username"
+            placeholder="Enter Username"
+            required
+        >
+
+        <label>
+            <i class="fas fa-lock"></i>
+            Password
+        </label>
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Enter Password"
+            required
+        >
+
+        <button class="auth-btn" type="submit">
+            <i class="fas fa-right-to-bracket"></i>
+            Login
+        </button>
+
+    </form>
+
+    <div class="auth-footer">
+
+        Don't have an account?
+
+        <a href="{% url 'register' %}">
+            Create Account
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
